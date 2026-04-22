@@ -1,0 +1,289 @@
+/* =================================================
+   VARIÁVEIS E RESET
+   ================================================= */
+:root {
+    --sky-deep:    #000020;
+    --sky-mid:     #1a0533;
+    --sky-top:     #2a0a4a;
+
+    --pink:        #ff66b2;
+    --pink-soft:   #ff99cc;
+    --pink-faint:  #ffccff;
+    --orange:      #ff8c00;
+    --gold:        #ffcc00;
+
+    --moon-color:  #f0e68c;
+    --star-color:  #ffffff;
+    --comet-color: rgba(173, 216, 230, 0.9);
+
+    --z-bg:      10;
+    --z-cosmic:  20;
+    --z-content: 30;
+    --z-title:   40;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 30%, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-deep) 100%);
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =================================================
+   CONTAINER PRINCIPAL
+   ================================================= */
+.scene-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 85dvh;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* =================================================
+   FUNDO (SOL, LUA, SILHUETA)
+   ================================================= */
+.sky-background {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-bg);
+}
+
+.background-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sun-glow {
+    filter: drop-shadow(0 0 12px var(--gold)) drop-shadow(0 0 28px var(--orange));
+    animation: sun-pulse 6s ease-in-out infinite alternate;
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+.moon-glow {
+    filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #add8e6);
+    animation: moon-float 8s ease-in-out infinite alternate;
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+.silhouette {
+    fill: rgba(0, 0, 0, 0.82);
+    filter: drop-shadow(0 -4px 12px rgba(255, 102, 178, 0.35));
+}
+
+@keyframes sun-pulse {
+    from { transform: scale(1);    opacity: 0.9; }
+    to   { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes moon-float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-8px); }
+}
+
+/* =================================================
+   ESTRELAS E COMETAS
+   ================================================= */
+.cosmic-elements {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-cosmic);
+    pointer-events: none;
+}
+
+.stars-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.star {
+    fill: var(--star-color);
+    animation: twinkle 3s ease-in-out infinite alternate;
+    animation-delay: var(--twinkle-delay, 0s);
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+.star.large {
+    filter: drop-shadow(0 0 3px #fff);
+}
+
+@keyframes twinkle {
+    0%   { opacity: 0.3; transform: scale(0.7); }
+    100% { opacity: 1;   transform: scale(1.2); }
+}
+
+/* Cometa */
+.comet {
+    animation: comet-move 14s linear infinite;
+}
+
+.comet-trail {
+    fill: none;
+    stroke: var(--comet-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px var(--comet-color));
+    opacity: 0.85;
+}
+
+.comet-head {
+    fill: #fff;
+    filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px var(--comet-color));
+}
+
+@keyframes comet-move {
+    0%   { transform: translate(-20%, -10%); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translate(120%, 40%);  opacity: 0; }
+}
+
+/* =================================================
+   CONTEÚDO CENTRAL
+   ================================================= */
+.content-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-content);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+/* =================================================
+   TÍTULO "mamãe"
+   ================================================= */
+.title-mom {
+    margin: 0;
+    font-size: clamp(3rem, 12vw, 8rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.15em;
+    text-transform: lowercase;
+    user-select: none;
+    z-index: var(--z-title);
+    animation: glow-pulse 3s ease-in-out infinite alternate;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px var(--pink),
+        0 0 40px var(--pink-soft);
+}
+
+@keyframes glow-pulse {
+    from {
+        text-shadow:
+            0 0 10px #fff,
+            0 0 20px var(--pink),
+            0 0 40px var(--pink-soft);
+    }
+    to {
+        text-shadow:
+            0 0 15px #fff,
+            0 0 32px var(--orange),
+            0 0 60px var(--pink-faint);
+    }
+}
+
+/* =================================================
+   PARTÍCULAS (corações, beijos, notas, brilhos)
+   ================================================= */
+.particles-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Partículas SVG que sobem */
+.particle {
+    position: absolute;
+    left: var(--x, 50%);
+    bottom: -40px;
+    width: var(--size, 20px);
+    height: var(--size, 20px);
+    opacity: 0;
+    animation: float-up var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform, opacity;
+}
+
+.particle.heart { color: var(--pink);      fill: currentColor; filter: drop-shadow(0 0 6px var(--pink)); }
+.particle.kiss  { color: #ff3366;          fill: currentColor; filter: drop-shadow(0 0 5px #ff3366); }
+.particle.note  { color: var(--pink-soft); fill: currentColor; filter: drop-shadow(0 0 5px var(--pink-soft)); }
+
+@keyframes float-up {
+    0%   { transform: translateY(0)      rotate(0deg) scale(0.8); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translateY(-50vh)  rotate(15deg) scale(1); }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(-10deg) scale(0.7); opacity: 0; }
+}
+
+/* Brilhos estáticos piscando */
+.sparkle {
+    position: absolute;
+    left: var(--x, 50%);
+    top:  var(--y, 50%);
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #fff, 0 0 12px var(--pink-soft);
+    opacity: 0;
+    animation: sparkle-blink 3s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes sparkle-blink {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50%      { opacity: 1; transform: scale(1.4); }
+}
+
+/* =================================================
+   ACESSIBILIDADE — respeitar preferências de movimento
+   ================================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =================================================
+   RESPONSIVIDADE
+   ================================================= */
+@media (max-width: 600px) {
+    .scene-container {
+        height: 100dvh;
+        border-radius: 0;
+    }
+    .title-mom {
+        letter-spacing: 0.08em;
+    }
+}

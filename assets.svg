@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="100%" height="100%">
+
+    <!-- 7. Silhueta de mãe abraçando filho -->
+    <g id="silhouette">
+        <!-- Substitua estes valores por um path vetorial real da silhueta. -->
+        <!-- Exemplo de Path: -->
+        <path d="M 100 600 L 150 300 C 200 200, 300 150, 350 250 C 400 350, 450 400, 500 600 Z" id="silhouette-path"/>
+    </g>
+
+    <!-- 5. Sol Radiante (Círculos e raios) -->
+    <g id="sun">
+        <!-- Círculo principal com brilho -->
+        <circle cx="200" cy="150" r="100" fill="#ffcc00" id="sun-glow"/>
+        <!-- Raios (usando paths ou elementos adicionais) -->
+        <circle cx="200" cy="150" r="120" fill="none" stroke="#ffdd66" stroke-width="3" opacity="0.5"/>
+    </g>
+
+    <!-- 10. Lua Brilhante (Meia Lua) -->
+    <g id="moon">
+        <!-- Formato de meia lua -->
+        <path d="M 700 200 C 650 150, 550 100, 500 200" fill="#f0e68c" id="moon-glow"/>
+        <!-- Detalhe de brilho na lua -->
+        <circle cx="550" cy="180" r="5" fill="white" opacity="0.8"/>
+    </g>
+    
+    <!-- 2, 3, 4. Componentes reutilizáveis (Corações, Notas, Beijos) -->
+    <!-- Estes seriam definidos em grupos para serem chamados pelo CSS (via JS ou Pseudo-elementos) -->
+
+</svg>
